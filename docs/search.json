@@ -1,0 +1,128 @@
+[
+  {
+    "objectID": "projects/Time Series - R.html",
+    "href": "projects/Time Series - R.html",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "",
+    "text": "Decompose trend, seasonality, and residual variance in monthly airline passenger demand, verify stationarity, and generate a 24-month forecast with 95% prediction intervals."
+  },
+  {
+    "objectID": "projects/Time Series - R.html#objective",
+    "href": "projects/Time Series - R.html#objective",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "",
+    "text": "Decompose trend, seasonality, and residual variance in monthly airline passenger demand, verify stationarity, and generate a 24-month forecast with 95% prediction intervals."
+  },
+  {
+    "objectID": "projects/Time Series - R.html#decomposition-forecasting",
+    "href": "projects/Time Series - R.html#decomposition-forecasting",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "2. Decomposition & Forecasting",
+    "text": "2. Decomposition & Forecasting\n\nR Version\n\n\n\n\nCode\nlibrary(forecast)\nlibrary(tseries)\n\n\nRegistered S3 method overwritten by 'quantmod':\n  method            from\n  as.zoo.data.frame zoo \n\n\nCode\nlibrary(ggplot2)\n\n# Load built-in AirPassengers time series\nts_data &lt;- AirPassengers\n\n# 1. Augmented Dickey-Fuller Stationarity Test\ncat(\"--- Augmented Dickey-Fuller Test ---\\n\")\n\n\n--- Augmented Dickey-Fuller Test ---\n\n\nCode\nprint(adf.test(ts_data))\n\n\nWarning in adf.test(ts_data): p-value smaller than printed p-value\n\n\n\n    Augmented Dickey-Fuller Test\n\ndata:  ts_data\nDickey-Fuller = -7.3186, Lag order = 5, p-value = 0.01\nalternative hypothesis: stationary\n\n\nCode\n# 2. Multiplicative Decomposition (Seasonal variance scales with trend)\ndecomp &lt;- decompose(ts_data, type = \"multiplicative\")\nplot(decomp)\n\n\n\n\n\n\n\n\n\nCode\n# 3. Fit SARIMA Model & Forecast 24 Months Ahead\nfit &lt;- Arima(ts_data, order = c(1, 1, 1), seasonal = c(1, 1, 1))\nfc &lt;- forecast(fit, h = 24, level = 95)\n\n# 4. Plot Forecast with 95% Prediction Interval\nautoplot(fc) +\n  labs(\n    title = \"Monthly Passenger Demand: SARIMA Forecast & 95% Prediction Interval\",\n    x = \"Year\",\n    y = \"Passengers (Thousands)\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "projects/Time Series - R.html#key-takeaways",
+    "href": "projects/Time Series - R.html#key-takeaways",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "3. Key Takeaways",
+    "text": "3. Key Takeaways\n\nNon-Constant Seasonal Variance: Because seasonal swings widen as overall passenger volume grows, a multiplicative decomposition (or log transformation) is required rather than a simple additive split.\nStationarity: The raw series fails the ADF stationarity test (\\(p &gt; 0.05\\)), requiring both first-order differencing (\\(d=1\\)) and seasonal differencing (\\(D=1, s=12\\)) before fitting AR/MA terms.\nForecast Uncertainty: The widening 95% prediction interval accurately reflects compounding forecast error variance over a two-year horizon."
+  },
+  {
+    "objectID": "projects/Regression - R.html",
+    "href": "projects/Regression - R.html",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "",
+    "text": "Model drivers of vehicle fuel efficiency (mpg) using engine displacement, horsepower, and vehicle weight, while evaluating variance decomposition (ANOVA), multicollinearity (VIF), and homoscedasticity."
+  },
+  {
+    "objectID": "projects/Regression - R.html#objective",
+    "href": "projects/Regression - R.html#objective",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "",
+    "text": "Model drivers of vehicle fuel efficiency (mpg) using engine displacement, horsepower, and vehicle weight, while evaluating variance decomposition (ANOVA), multicollinearity (VIF), and homoscedasticity."
+  },
+  {
+    "objectID": "projects/Regression - R.html#model-fit-variance-analysis",
+    "href": "projects/Regression - R.html#model-fit-variance-analysis",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "2. Model Fit & Variance Analysis",
+    "text": "2. Model Fit & Variance Analysis\n\nR Version\n\n\n\n\nCode\nlibrary(ggplot2)\nlibrary(car)     # For VIF and Type II ANOVA\n\n\nLoading required package: carData\n\n\nCode\nlibrary(lmtest)  # For Breusch-Pagan test\n\n\nLoading required package: zoo\n\n\n\nAttaching package: 'zoo'\n\n\nThe following objects are masked from 'package:base':\n\n    as.Date, as.Date.numeric\n\n\nCode\n# Fit Multiple Linear Regression on built-in mtcars dataset\nmodel &lt;- lm(mpg ~ wt + hp + disp, data = mtcars)\nsummary(model)\n\n\n\nCall:\nlm(formula = mpg ~ wt + hp + disp, data = mtcars)\n\nResiduals:\n   Min     1Q Median     3Q    Max \n-3.891 -1.640 -0.172  1.061  5.861 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) 37.105505   2.110815  17.579  &lt; 2e-16 ***\nwt          -3.800891   1.066191  -3.565  0.00133 ** \nhp          -0.031157   0.011436  -2.724  0.01097 *  \ndisp        -0.000937   0.010350  -0.091  0.92851    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.639 on 28 degrees of freedom\nMultiple R-squared:  0.8268,    Adjusted R-squared:  0.8083 \nF-statistic: 44.57 on 3 and 28 DF,  p-value: 8.65e-11\n\n\nCode\n# 1. ANOVA Table (Variance Decomposition)\ncat(\"\\n--- ANOVA Variance Table ---\\n\")\n\n\n\n--- ANOVA Variance Table ---\n\n\nCode\nprint(Anova(model, type = \"II\"))\n\n\nAnova Table (Type II tests)\n\nResponse: mpg\n           Sum Sq Df F value   Pr(&gt;F)   \nwt         88.503  1 12.7087 0.001331 **\nhp         51.692  1  7.4228 0.010971 * \ndisp        0.057  1  0.0082 0.928507   \nResiduals 194.991 28                    \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nCode\n# 2. Variance Inflation Factor (Multicollinearity)\ncat(\"\\n--- Variance Inflation Factors ---\\n\")\n\n\n\n--- Variance Inflation Factors ---\n\n\nCode\nprint(vif(model))\n\n\n      wt       hp     disp \n4.844618 2.736633 7.324517 \n\n\nCode\n# 3. Breusch-Pagan Test for Constant Error Variance\ncat(\"\\n--- Breusch-Pagan Homoscedasticity Test ---\\n\")\n\n\n\n--- Breusch-Pagan Homoscedasticity Test ---\n\n\nCode\nprint(bptest(model))\n\n\n\n    studentized Breusch-Pagan test\n\ndata:  model\nBP = 0.9459, df = 3, p-value = 0.8143\n\n\nCode\n# 4. Plot Residuals vs Fitted\ndiag_df &lt;- data.frame(fitted = fitted(model), resid = resid(model))\n\nggplot(diag_df, aes(x = fitted, y = resid)) +\n  geom_point(color = \"#2b5c8f\", size = 2.5, alpha = 0.8) +\n  geom_hline(yintercept = 0, linetype = \"dashed\", color = \"red\") +\n  labs(\n    title = \"Residuals vs. Fitted Values (Error Variance Check)\",\n    x = \"Fitted MPG\",\n    y = \"Residuals\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "projects/Regression - R.html#key-takeaways",
+    "href": "projects/Regression - R.html#key-takeaways",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "3. Key Takeaways",
+    "text": "3. Key Takeaways\n\nExplained Variance: Weight (wt) and horsepower (hp) account for the vast majority of explained variance (\\(R^2 \\approx 0.83\\)), whereas disp adds negligible unique variance once weight is controlled for.\nMulticollinearity: High VIF scores between disp and wt confirm shared variance, justifying dropping disp for a more parsimonious model.\nError Variance: A Breusch-Pagan \\(p\\text{-value} &gt; 0.05\\) supports constant residual variance (homoscedasticity)."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Applied Statistics & Data Analytics Portfolio",
+    "section": "",
+    "text": "I am an Applied Statistics student focused on turning complex data into defensible business and research decisions. Below are selected case studies demonstrating linear modeling, variance decomposition, and seasonal forecasting in R and Python."
+  },
+  {
+    "objectID": "index.html#featured-case-studies",
+    "href": "index.html#featured-case-studies",
+    "title": "Applied Statistics & Data Analytics Portfolio",
+    "section": "Featured Case Studies",
+    "text": "Featured Case Studies\n\n\nMultiple Regression & Variance Diagnostics\nTools: R / Python, OLS, ANOVA, VIF, Breusch-Pagan\nModeled continuous outcomes while evaluating explained vs. residual variance, multicollinearity, and error homoscedasticity.\nPython Version → | R Version →\n\n\nTime Series Decomposition & SARIMA Forecasting\nTools: R / Python, ADF Test, SARIMA, Prediction Intervals\nDecomposed seasonal variance, verified stationarity, and generated multi-step forecasts with 95% uncertainty bounds.\nPython Version → | R Version →"
+  },
+  {
+    "objectID": "projects/Regression - Python.html",
+    "href": "projects/Regression - Python.html",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "",
+    "text": "Model drivers of vehicle fuel efficiency (mpg) using engine displacement, horsepower, and vehicle weight, while evaluating variance decomposition (ANOVA), multicollinearity (VIF), and homoscedasticity."
+  },
+  {
+    "objectID": "projects/Regression - Python.html#objective",
+    "href": "projects/Regression - Python.html#objective",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "",
+    "text": "Model drivers of vehicle fuel efficiency (mpg) using engine displacement, horsepower, and vehicle weight, while evaluating variance decomposition (ANOVA), multicollinearity (VIF), and homoscedasticity."
+  },
+  {
+    "objectID": "projects/Regression - Python.html#model-fit-variance-analysis",
+    "href": "projects/Regression - Python.html#model-fit-variance-analysis",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "2. Model Fit & Variance Analysis",
+    "text": "2. Model Fit & Variance Analysis\n\nPython Version\n\n\n\n\nCode\nimport pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\nimport statsmodels.formula.api as smf\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor\nfrom statsmodels.stats.diagnostic import het_breuschpagan\nimport matplotlib.pyplot as plt\n\n# Load built-in dataset\ndf = sm.datasets.get_rdataset(\"mtcars\").data\n\n# Fit Multiple Linear Regression\nmodel = smf.ols(\"mpg ~ wt + hp + disp\", data=df).fit()\nprint(model.summary())\n\n# 1. ANOVA Table (Type II Variance Decomposition)\nanova_table = sm.stats.anova_lm(model, typ=2)\nprint(\"\\n--- ANOVA Variance Table ---\")\nprint(anova_table)\n\n# 2. Variance Inflation Factor (Multicollinearity)\nX = model.model.exog\nvif_data = pd.DataFrame({\n    \"Feature\": model.model.exog_names,\n    \"VIF\": [variance_inflation_factor(X, i) for i in range(X.shape[1])]\n})\nprint(\"\\n--- Variance Inflation Factors ---\")\nprint(vif_data)\n\n# 3. Breusch-Pagan Test for Constant Error Variance\nbp_test = het_breuschpagan(model.resid, model.model.exog)\nprint(f\"\\nBreusch-Pagan p-value: {bp_test[1]:.4f}\")\n\n# 4. Plot Residuals vs Fitted (Checking Error Variance)\nplt.figure(figsize=(8, 4))\nplt.scatter(model.fittedvalues, model.resid, color=\"#2b5c8f\", alpha=0.8)\nplt.axhline(0, color=\"red\", linestyle=\"--\")\nplt.title(\"Residuals vs. Fitted Values (Error Variance Check)\")\nplt.xlabel(\"Fitted MPG\")\nplt.ylabel(\"Residuals\")\nplt.grid(alpha=0.3)\nplt.tight_layout()\nplt.show()\n\n\n                            OLS Regression Results                            \n==============================================================================\nDep. Variable:                    mpg   R-squared:                       0.827\nModel:                            OLS   Adj. R-squared:                  0.808\nMethod:                 Least Squares   F-statistic:                     44.57\nDate:                Fri, 18 Dec 2026   Prob (F-statistic):           8.65e-11\nTime:                        11:50:45   Log-Likelihood:                -74.321\nNo. Observations:                  32   AIC:                             156.6\nDf Residuals:                      28   BIC:                             162.5\nDf Model:                           3                                         \nCovariance Type:            nonrobust                                         \n==============================================================================\n                 coef    std err          t      P&gt;|t|      [0.025      0.975]\n------------------------------------------------------------------------------\nIntercept     37.1055      2.111     17.579      0.000      32.782      41.429\nwt            -3.8009      1.066     -3.565      0.001      -5.985      -1.617\nhp            -0.0312      0.011     -2.724      0.011      -0.055      -0.008\ndisp          -0.0009      0.010     -0.091      0.929      -0.022       0.020\n==============================================================================\nOmnibus:                        5.269   Durbin-Watson:                   1.367\nProb(Omnibus):                  0.072   Jarque-Bera (JB):                4.038\nSkew:                           0.856   Prob(JB):                        0.133\nKurtosis:                       3.310   Cond. No.                     1.50e+03\n==============================================================================\n\nNotes:\n[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.\n[2] The condition number is large, 1.5e+03. This might indicate that there are\nstrong multicollinearity or other numerical problems.\n\n--- ANOVA Variance Table ---\n              sum_sq    df          F    PR(&gt;F)\nwt         88.502760   1.0  12.708696  0.001331\nhp         51.691828   1.0   7.422771  0.010971\ndisp        0.057080   1.0   0.008196  0.928507\nResidual  194.990675  28.0        NaN       NaN\n\n--- Variance Inflation Factors ---\n     Feature       VIF\n0  Intercept  1.000000\n1         wt  4.844618\n2         hp  2.736633\n3       disp  7.324517\n\nBreusch-Pagan p-value: 0.8143"
+  },
+  {
+    "objectID": "projects/Regression - Python.html#key-takeaways",
+    "href": "projects/Regression - Python.html#key-takeaways",
+    "title": "Multiple Linear Regression & Variance Diagnostics",
+    "section": "3. Key Takeaways",
+    "text": "3. Key Takeaways\n\nExplained Variance: Weight (wt) and horsepower (hp) account for the vast majority of explained variance (\\(R^2 \\approx 0.83\\)), whereas disp adds negligible unique variance once weight is controlled for.\nMulticollinearity: High VIF scores between disp and wt confirm shared variance, justifying dropping disp for a more parsimonious model.\nError Variance: A Breusch-Pagan \\(p\\text{-value} &gt; 0.05\\) supports constant residual variance (homoscedasticity)."
+  },
+  {
+    "objectID": "projects/Time Series - Python.html",
+    "href": "projects/Time Series - Python.html",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "",
+    "text": "Decompose trend, seasonality, and residual variance in monthly airline passenger demand, verify stationarity, and generate a 24-month forecast with 95% prediction intervals."
+  },
+  {
+    "objectID": "projects/Time Series - Python.html#objective",
+    "href": "projects/Time Series - Python.html#objective",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "",
+    "text": "Decompose trend, seasonality, and residual variance in monthly airline passenger demand, verify stationarity, and generate a 24-month forecast with 95% prediction intervals."
+  },
+  {
+    "objectID": "projects/Time Series - Python.html#decomposition-forecasting",
+    "href": "projects/Time Series - Python.html#decomposition-forecasting",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "2. Decomposition & Forecasting",
+    "text": "2. Decomposition & Forecasting\n\nPython Version\n\n\n\n\nCode\nimport pandas as pd\nimport statsmodels.api as sm\nfrom statsmodels.tsa.seasonal import seasonal_decompose\nfrom statsmodels.tsa.stattools import adfuller\nfrom statsmodels.tsa.statespace.sarimax import SARIMAX\nimport matplotlib.pyplot as plt\n\n# Load classic monthly AirPassengers dataset\nraw = sm.datasets.get_rdataset(\"AirPassengers\").data\ndates = pd.date_range(start=\"1949-01-01\", periods=len(raw), freq=\"MS\")\nts = pd.Series(raw[\"value\"].values, index=dates, name=\"Passengers\")\n\n# 1. Augmented Dickey-Fuller Stationarity Test\nadf_stat, p_val, *_ = adfuller(ts)\nprint(f\"ADF Statistic: {adf_stat:.4f} | p-value: {p_val:.4f}\")\n\n# 2. Multiplicative Decomposition (Variance grows with trend)\ndecomp = seasonal_decompose(ts, model=\"multiplicative\")\nfig = decomp.plot()\nfig.set_size_inches(9, 6)\nplt.tight_layout()\nplt.show()\n\n# 3. Fit SARIMA(1,1,1)(1,1,1,12) Model\nsarima = SARIMAX(ts, order=(1, 1, 1), seasonal_order=(1, 1, 1, 12)).fit(disp=False)\nforecast = sarima.get_forecast(steps=24)\npred_mean = forecast.predicted_mean\nconf_int = forecast.conf_int(alpha=0.05)\n\n# 4. Plot Historical Series + Forecast + 95% Prediction Interval\nplt.figure(figsize=(9, 4.5))\nplt.plot(ts.index, ts, label=\"Observed\", color=\"#2b5c8f\")\nplt.plot(pred_mean.index, pred_mean, label=\"24-Month Forecast\", color=\"#d95f02\", linewidth=2)\nplt.fill_between(\n    conf_int.index,\n    conf_int.iloc[:, 0],\n    conf_int.iloc[:, 1],\n    color=\"#d95f02\",\n    alpha=0.2,\n    label=\"95% Prediction Interval\"\n)\nplt.title(\"Monthly Passenger Demand: SARIMA Forecast & Uncertainty\")\nplt.xlabel(\"Date\")\nplt.ylabel(\"Passengers (Thousands)\")\nplt.legend()\nplt.grid(alpha=0.3)\nplt.tight_layout()\nplt.show()\n\n\nC:\\Users\\simph\\AppData\\Local\\Temp\\ipykernel_30412\\3626825454.py:14: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.\n  adf_stat, p_val, *_ = adfuller(ts)\n\n\nADF Statistic: 0.8154 | p-value: 0.9919"
+  },
+  {
+    "objectID": "projects/Time Series - Python.html#key-takeaways",
+    "href": "projects/Time Series - Python.html#key-takeaways",
+    "title": "Seasonal Time Series Decomposition & SARIMA Forecasting",
+    "section": "3. Key Takeaways",
+    "text": "3. Key Takeaways\n\nNon-Constant Seasonal Variance: Because seasonal swings widen as overall passenger volume grows, a multiplicative decomposition (or log transformation) is required rather than a simple additive split.\nStationarity: The raw series fails the ADF stationarity test (\\(p &gt; 0.05\\)), requiring both first-order differencing (\\(d=1\\)) and seasonal differencing (\\(D=1, s=12\\)) before fitting AR/MA terms.\nForecast Uncertainty: The widening 95% prediction interval accurately reflects compounding forecast error variance over a two-year horizon."
+  }
+]

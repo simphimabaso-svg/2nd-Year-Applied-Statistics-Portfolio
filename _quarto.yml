@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Simphiwe Ayanda Mabaso | Applied Statistics"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Multiple Regression
+        menu:
+        - href: projects/Regression - Python.qmd
+          text: Python Version
+        - href: projects/Regression - R.qmd
+          text: R version
+      - text: Time Series
+        menu:
+        - href: projects/Time Series - Python.qmd
+          text: Python Version
+        - href: projects/Time Series - R.qmd
+          text: R Version
+    right:
+      - icon: github
+        href: https://github.com/simphimabaso-svg
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-tools: true

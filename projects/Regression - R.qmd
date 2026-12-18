@@ -1,0 +1,56 @@
+---
+title: "Multiple Linear Regression & Variance Diagnostics"
+author: "Simphiwe Ayanda Mabaso"
+date: "2026-12-18"
+categories: [Regression, Variance Analysis, Diagnostics]
+---
+
+## 1. Objective
+Model drivers of vehicle fuel efficiency (`mpg`) using engine displacement, horsepower, and vehicle weight, while evaluating **variance decomposition (ANOVA)**, **multicollinearity (VIF)**, and **homoscedasticity**.
+
+## 2. Model Fit & Variance Analysis
+
+::: {.panel-tabset}
+
+### R Version
+```{r}
+library(ggplot2)
+library(car)     # For VIF and Type II ANOVA
+library(lmtest)  # For Breusch-Pagan test
+
+# Fit Multiple Linear Regression on built-in mtcars dataset
+model <- lm(mpg ~ wt + hp + disp, data = mtcars)
+summary(model)
+
+# 1. ANOVA Table (Variance Decomposition)
+cat("\n--- ANOVA Variance Table ---\n")
+print(Anova(model, type = "II"))
+
+# 2. Variance Inflation Factor (Multicollinearity)
+cat("\n--- Variance Inflation Factors ---\n")
+print(vif(model))
+
+# 3. Breusch-Pagan Test for Constant Error Variance
+cat("\n--- Breusch-Pagan Homoscedasticity Test ---\n")
+print(bptest(model))
+
+# 4. Plot Residuals vs Fitted
+diag_df <- data.frame(fitted = fitted(model), resid = resid(model))
+
+ggplot(diag_df, aes(x = fitted, y = resid)) +
+  geom_point(color = "#2b5c8f", size = 2.5, alpha = 0.8) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "red") +
+  labs(
+    title = "Residuals vs. Fitted Values (Error Variance Check)",
+    x = "Fitted MPG",
+    y = "Residuals"
+  ) +
+  theme_minimal()
+```
+
+:::
+
+## 3. Key Takeaways
+* **Explained Variance:** Weight (`wt`) and horsepower (`hp`) account for the vast majority of explained variance ($R^2 \approx 0.83$), whereas `disp` adds negligible unique variance once weight is controlled for.
+* **Multicollinearity:** High VIF scores between `disp` and `wt` confirm shared variance, justifying dropping `disp` for a more parsimonious model.
+* **Error Variance:** A Breusch-Pagan $p\text{-value} > 0.05$ supports constant residual variance (homoscedasticity).

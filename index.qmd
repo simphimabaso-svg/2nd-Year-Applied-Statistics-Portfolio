@@ -1,0 +1,31 @@
+---
+title: "Applied Statistics & Data Analytics Portfolio"
+subtitle: "Regression Modeling • Variance Diagnostics • Time Series Forecasting"
+---
+
+I am an Applied Statistics student focused on turning complex data into defensible business and research decisions. Below are selected case studies demonstrating linear modeling, variance decomposition, and seasonal forecasting in R and Python.
+
+---
+
+## Featured Case Studies
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+### Multiple Regression & Variance Diagnostics
+**Tools:** R / Python, OLS, ANOVA, VIF, Breusch-Pagan  
+Modeled continuous outcomes while evaluating explained vs. residual variance, multicollinearity, and error homoscedasticity.  
+
+[Python Version →](projects/Regression%20-%20Python.qmd) | [R Version →](projects/Regression%20-%20R.qmd)
+:::
+
+::: {.g-col-12 .g-col-md-6}
+### Time Series Decomposition & SARIMA Forecasting
+**Tools:** R / Python, ADF Test, SARIMA, Prediction Intervals  
+Decomposed seasonal variance, verified stationarity, and generated multi-step forecasts with 95% uncertainty bounds.  
+
+[Python Version →](projects/Time%20Series%20-%20Python.qmd) | [R Version →](projects/Time%20Series%20-%20R.qmd)
+:::
+
+:::
+

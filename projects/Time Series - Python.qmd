@@ -1,0 +1,74 @@
+---
+title: "Seasonal Time Series Decomposition & SARIMA Forecasting"
+author: "Simphiwe Ayanda Mabaso"
+date: "2026-12-18"
+categories: [Time Series, Forecasting, SARIMA]
+---
+
+## 1. Objective
+Decompose trend, seasonality, and residual variance in monthly airline passenger demand, verify stationarity, and generate a **24-month forecast with 95% prediction intervals**.
+
+## 2. Decomposition & Forecasting
+
+::: {.panel-tabset}
+
+### Python Version
+```{python}
+import pandas as pd
+import statsmodels.api as sm
+from statsmodels.tsa.seasonal import seasonal_decompose
+from statsmodels.tsa.stattools import adfuller
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+import matplotlib.pyplot as plt
+
+# Load classic monthly AirPassengers dataset
+raw = sm.datasets.get_rdataset("AirPassengers").data
+dates = pd.date_range(start="1949-01-01", periods=len(raw), freq="MS")
+ts = pd.Series(raw["value"].values, index=dates, name="Passengers")
+
+# 1. Augmented Dickey-Fuller Stationarity Test
+adf_stat, p_val, *_ = adfuller(ts)
+print(f"ADF Statistic: {adf_stat:.4f} | p-value: {p_val:.4f}")
+
+# 2. Multiplicative Decomposition (Variance grows with trend)
+decomp = seasonal_decompose(ts, model="multiplicative")
+fig = decomp.plot()
+fig.set_size_inches(9, 6)
+plt.tight_layout()
+plt.show()
+
+# 3. Fit SARIMA(1,1,1)(1,1,1,12) Model
+sarima = SARIMAX(ts, order=(1, 1, 1), seasonal_order=(1, 1, 1, 12)).fit(disp=False)
+forecast = sarima.get_forecast(steps=24)
+pred_mean = forecast.predicted_mean
+conf_int = forecast.conf_int(alpha=0.05)
+
+# 4. Plot Historical Series + Forecast + 95% Prediction Interval
+plt.figure(figsize=(9, 4.5))
+plt.plot(ts.index, ts, label="Observed", color="#2b5c8f")
+plt.plot(pred_mean.index, pred_mean, label="24-Month Forecast", color="#d95f02", linewidth=2)
+plt.fill_between(
+    conf_int.index,
+    conf_int.iloc[:, 0],
+    conf_int.iloc[:, 1],
+    color="#d95f02",
+    alpha=0.2,
+    label="95% Prediction Interval"
+)
+plt.title("Monthly Passenger Demand: SARIMA Forecast & Uncertainty")
+plt.xlabel("Date")
+plt.ylabel("Passengers (Thousands)")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+
+
+```
+
+:::
+
+## 3. Key Takeaways
+* **Non-Constant Seasonal Variance:** Because seasonal swings widen as overall passenger volume grows, a **multiplicative decomposition** (or log transformation) is required rather than a simple additive split.
+* **Stationarity:** The raw series fails the ADF stationarity test ($p > 0.05$), requiring both first-order differencing ($d=1$) and seasonal differencing ($D=1, s=12$) before fitting AR/MA terms.
+* **Forecast Uncertainty:** The widening 95% prediction interval accurately reflects compounding forecast error variance over a two-year horizon.
