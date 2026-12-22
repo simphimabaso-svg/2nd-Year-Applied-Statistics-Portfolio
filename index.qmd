@@ -28,7 +28,7 @@ Decomposed seasonal variance, verified stationarity, and generated multi-step fo
 :::
 
 :::
-## Interactive Data Applications
+## Interactive Applications
 
 ::: {.grid}
 
