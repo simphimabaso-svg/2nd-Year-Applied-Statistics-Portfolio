@@ -1,0 +1,16 @@
+---
+title: "GradePulse: Academic Marks & Exam Calculator"
+---
+
+**Tech Stack:** Python, Streamlit, Pandas
+
+[Launch Live App](https://gradepulse-calculator.streamlit.app/?){.btn .btn-primary} [View Source Code](https://github.com/simphimabaso-svg){.btn .btn-outline-secondary}
+
+### Overview
+GradePulse automates continuous assessment tracking and exam eligibility checks for university modules.
+
+### Key Features
+* **Semester Mark Calculation:** Computes weighted module averages from test, assignment, and practical scores.
+* **Exam Qualification Check:** Automatically flags whether a student meets the 45% sub-minimum requirement.
+* **Target Score Solver:** Calculates the exact final exam percentage needed to pass or achieve a distinction.
+* **Visual Progress Tracking:** Displays mark breakdowns and threshold comparisons via interactive bar charts.

@@ -4,7 +4,7 @@ title: "Dynamic Data Exploration & Curve-Fitting Dashboard"
 
 **Tech Stack:** Python, Streamlit, Plotly, Pandas, SciPy, NumPy
 
-[Launch Live App](https://streamlit.app){.btn .btn-primary} [View Source Code](https://github.com){.btn .btn-outline-secondary}
+[Launch Live App](https://anydata-studio.streamlit.app/?){.btn .btn-primary} [View Source Code](https://github.com/simphimabaso-svg){.btn .btn-outline-secondary}
 
 ### Overview
 An interactive tabular analytics tool designed for exploratory data analysis, statistical distribution checks, and non-linear modeling without writing code.
