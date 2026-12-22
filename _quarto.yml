@@ -3,23 +3,27 @@ project:
   output-dir: docs
 
 website:
-  title: "Simphiwe Ayanda Mabaso | Applied Statistics"
+  title: "2nd Year Applied Statistics Portfolio"
   navbar:
     left:
       - href: index.qmd
         text: Home
-      - text: Multiple Regression
+      - text: Statistical Case Studies
         menu:
-        - href: projects/Regression - Python.qmd
-          text: Python Version
-        - href: projects/Regression - R.qmd
-          text: R version
-      - text: Time Series
+          - href: regression-python.qmd
+            text: Multiple Regression (Python)
+          - href: regression-r.qmd
+            text: Multiple Regression (R)
+          - href: timeseries-python.qmd
+            text: Time Series Forecasting (Python)
+          - href: timeseries-r.qmd
+            text: Time Series Forecasting (R)
+      - text: Interactive Apps
         menu:
-        - href: projects/Time Series - Python.qmd
-          text: Python Version
-        - href: projects/Time Series - R.qmd
-          text: R Version
+          - href: gradepulse.qmd
+            text: GradePulse Calculator
+          - href: dashboard.qmd
+            text: Data Analytics Dashboard
     right:
       - icon: github
         href: https://github.com/simphimabaso-svg
@@ -30,5 +34,3 @@ format:
   html:
     theme: cosmo
     toc: true
-    code-fold: true
-    code-tools: true

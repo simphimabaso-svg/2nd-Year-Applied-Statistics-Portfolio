@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Applied Statistics &amp; Data Analytics Portfolio – Simphiwe Ayanda Mabaso | Applied Statistics</title>
+<title>Applied Statistics &amp; Data Analytics Portfolio – 2nd Year Applied Statistics Portfolio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,41 +25,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -121,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Simphiwe Ayanda Mabaso | Applied Statistics</span>
+    <span class="navbar-title">2nd Year Applied Statistics Portfolio</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -134,32 +99,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-multiple-regression" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Multiple Regression</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-statistical-case-studies" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Statistical Case Studies</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-multiple-regression">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-statistical-case-studies">    
         <li>
-    <a class="dropdown-item" href="./projects/Regression - Python.html">
- <span class="dropdown-text">Python Version</span></a>
+    <a class="dropdown-item" href="./regression-python.qmd">
+ <span class="dropdown-text">Multiple Regression (Python)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./projects/Regression - R.html">
- <span class="dropdown-text">R version</span></a>
+    <a class="dropdown-item" href="./regression-r.qmd">
+ <span class="dropdown-text">Multiple Regression (R)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./timeseries-python.qmd">
+ <span class="dropdown-text">Time Series Forecasting (Python)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./timeseries-r.qmd">
+ <span class="dropdown-text">Time Series Forecasting (R)</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-time-series" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Time Series</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-apps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive Apps</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-time-series">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-apps">    
         <li>
-    <a class="dropdown-item" href="./projects/Time Series - Python.html">
- <span class="dropdown-text">Python Version</span></a>
+    <a class="dropdown-item" href="./gradepulse.qmd">
+ <span class="dropdown-text">GradePulse Calculator</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./projects/Time Series - R.html">
- <span class="dropdown-text">R Version</span></a>
+    <a class="dropdown-item" href="./dashboard.qmd">
+ <span class="dropdown-text">Data Analytics Dashboard</span></a>
   </li>  
     </ul>
   </li>
@@ -193,6 +166,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#featured-case-studies" id="toc-featured-case-studies" class="nav-link active" data-scroll-target="#featured-case-studies">Featured Case Studies</a></li>
+  <li><a href="#interactive-data-applications" id="toc-interactive-data-applications" class="nav-link" data-scroll-target="#interactive-data-applications">Interactive Data Applications</a></li>
   </ul>
 </nav>
     </div>
@@ -201,7 +175,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Applied Statistics &amp; Data Analytics Portfolio</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<h1 class="title">Applied Statistics &amp; Data Analytics Portfolio</h1>
 <p class="subtitle lead">Regression Modeling • Variance Diagnostics • Time Series Forecasting</p>
 </div>
 
@@ -237,9 +211,30 @@ Decomposed seasonal variance, verified stationarity, and generated multi-step fo
 <p><a href="./projects/Time Series - Python.html">Python Version →</a> | <a href="./projects/Time Series - R.html">R Version →</a></p>
 </section>
 </div>
+</section>
+<section id="interactive-data-applications" class="level2">
+<h2 class="anchored" data-anchor-id="interactive-data-applications">Interactive Data Applications</h2>
+<div class="grid">
+<section id="gradepulse-academic-marks-exam-calculator" class="level3 g-col-12 g-col-md-6">
+<h3 class="anchored" data-anchor-id="gradepulse-academic-marks-exam-calculator">GradePulse — Academic Marks &amp; Exam Calculator</h3>
+<p>Interactive web application built with <strong>Python</strong> and <strong>Streamlit</strong> for university students to track continuous assessment marks, verify 45% exam qualification, and calculate required final exam scores.</p>
+<ul>
+<li><a href="./projects/gradepulse.html">Project Overview</a></li>
+<li><a href="https://gradepulse-calculator.streamlit.app">Live Streamlit App</a></li>
+<li><a href="https://github.com/simphimabaso-svg">GitHub Repository</a></li>
+</ul>
+</section>
+<section id="dynamic-data-exploration-curve-fitting-dashboard" class="level3 g-col-12 g-col-md-6">
+<h3 class="anchored" data-anchor-id="dynamic-data-exploration-curve-fitting-dashboard">Dynamic Data Exploration &amp; Curve-Fitting Dashboard</h3>
+<p>Multi-chart analytics app built with <strong>Python, Streamlit, Plotly, and SciPy</strong> supporting CSV/Excel uploads, live table editing, linear trendlines, and non-linear Michaelis-Menten curve fitting.</p>
+<ul>
+<li><a href="./projects/dashboard.html">Project Overview</a></li>
+<li><a href="https://anydata-studio.streamlit.app">Live Streamlit App</a></li>
+<li><a href="https://github.com/simphimabasp-svg">GitHub Repository</a></li>
+</ul>
+</section>
+</div>
 
-
-<!-- -->
 
 </section>
 
@@ -314,57 +309,6 @@ Decomposed seasonal variance, verified stationarity, and generated multi-step fo
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -770,38 +714,7 @@ Decomposed seasonal variance, verified stationarity, and generated multi-step fo
   </script>
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Applied Statistics &amp; Data Analytics Portfolio"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Regression Modeling • Variance Diagnostics • Time Series Forecasting"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>I am an Applied Statistics student focused on turning complex data into defensible business and research decisions. Below are selected case studies demonstrating linear modeling, variance decomposition, and seasonal forecasting in R and Python.</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">## Featured Case Studies</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>::: {.grid}</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-6}</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">### Multiple Regression &amp; Variance Diagnostics</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>**Tools:** R / Python, OLS, ANOVA, VIF, Breusch-Pagan  </span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Modeled continuous outcomes while evaluating explained vs. residual variance, multicollinearity, and error homoscedasticity.  </span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Python Version →</span><span class="co">](projects/Regression%20-%20Python.qmd)</span> | <span class="co">[</span><span class="ot">R Version →</span><span class="co">](projects/Regression%20-%20R.qmd)</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>::: {.g-col-12 .g-col-md-6}</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">### Time Series Decomposition &amp; SARIMA Forecasting</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>**Tools:** R / Python, ADF Test, SARIMA, Prediction Intervals  </span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>Decomposed seasonal variance, verified stationarity, and generated multi-step forecasts with 95% uncertainty bounds.  </span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Python Version →</span><span class="co">](projects/Time%20Series%20-%20Python.qmd)</span> | <span class="co">[</span><span class="ot">R Version →</span><span class="co">](projects/Time%20Series%20-%20R.qmd)</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
-</div></div></div></div></div>
+  </script>
 </div> <!-- /content -->
 
 

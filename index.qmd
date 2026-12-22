@@ -28,4 +28,27 @@ Decomposed seasonal variance, verified stationarity, and generated multi-step fo
 :::
 
 :::
+## Interactive Data Applications
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+### GradePulse — Academic Marks & Exam Calculator
+Interactive web application built with **Python** and **Streamlit** for university students to track continuous assessment marks, verify 45% exam qualification, and calculate required final exam scores.
+
+* [Project Overview](projects/gradepulse.qmd)
+* [Live Streamlit App](https://gradepulse-calculator.streamlit.app)
+* [GitHub Repository](https://github.com/simphimabaso-svg)
+:::
+
+::: {.g-col-12 .g-col-md-6}
+### Dynamic Data Exploration & Curve-Fitting Dashboard
+Multi-chart analytics app built with **Python, Streamlit, Plotly, and SciPy** supporting CSV/Excel uploads, live table editing, linear trendlines, and non-linear Michaelis-Menten curve fitting.
+
+* [Project Overview](projects/dashboard.qmd)
+* [Live Streamlit App](https://anydata-studio.streamlit.app)
+* [GitHub Repository](https://github.com/simphimabasp-svg)
+:::
+
+:::
 
