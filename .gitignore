@@ -1,3 +1,6 @@
-
 /.quarto/
 **/*.quarto_ipynb
+*_files/
+.Rhistory
+.RData
+__pycache__/

@@ -1,0 +1,15 @@
+---
+title: "Dynamic Data Exploration & Curve-Fitting Dashboard"
+---
+
+**Tech Stack:** Python, Streamlit, Plotly, Pandas, SciPy, NumPy
+
+[Launch Live App](https://streamlit.app){.btn .btn-primary} [View Source Code](https://github.com){.btn .btn-outline-secondary}
+
+### Overview
+An interactive tabular analytics tool designed for exploratory data analysis, statistical distribution checks, and non-linear modeling without writing code.
+
+### Key Features
+* **Flexible Data Input:** Supports CSV/Excel uploads, inline table editing, and custom form entry with CSV export.
+* **Statistical Visualizations:** Generates bar, pie/donut, line, box plot, histogram, and scatter plots with OLS trendlines.
+* **Non-Linear Modeling:** Fits Michaelis-Menten enzyme kinetics curves using `scipy.optimize` and displays estimated parameters.
