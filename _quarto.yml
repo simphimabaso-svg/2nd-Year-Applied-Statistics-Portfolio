@@ -20,11 +20,11 @@ website:
             text: Time Series Forecasting (R)
       - text: Interactive Apps
         menu:
-          - href: gradepulse.qmd
+          - href: projects/gradepulse.qmd
             text: GradePulse Calculator
-          - href: dashboard.qmd
+          - href: projects/dashboard.qmd
             text: Data Analytics Dashboard
-          - href: chaoscram.qmd
+          - href: projects/chaoscram.qmd
             text: ChaosCram Topic Shuffler
     right:
       - icon: github
