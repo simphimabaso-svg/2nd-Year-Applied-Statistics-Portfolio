@@ -52,3 +52,11 @@ Multi-chart analytics app built with **Python, Streamlit, Plotly, and SciPy** su
 
 :::
 
+::: {.g-col-12 .g-col-md-6}
+### ChaosCram — Desktop Study Topic Shuffler
+Desktop productivity application built with **Python** and **Tkinter** that uses weighted priority randomization (`High`, `Medium`, `Low`) and persistent JSON storage to eliminate revision decision fatigue.
+
+* [Project Overview](projects/chaoscram.qmd)
+* [GitHub Repository](https://github.com/simphimabaso-svg/ChaosCram)
+:::
+

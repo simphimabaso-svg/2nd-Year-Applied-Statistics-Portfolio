@@ -24,6 +24,8 @@ website:
             text: GradePulse Calculator
           - href: dashboard.qmd
             text: Data Analytics Dashboard
+          - href: chaoscram.qmd
+            text: ChaosCram Topic Shuffler
     right:
       - icon: github
         href: https://github.com/simphimabaso-svg

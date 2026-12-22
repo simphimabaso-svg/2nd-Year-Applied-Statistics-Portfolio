@@ -1,0 +1,15 @@
+---
+title: "ChaosCram: Weighted Study Topic Shuffler"
+---
+
+**Tech Stack:** Python, Streamlit, Tkinter, Pandas, JSON
+
+[Launch Live App](https://chaoscram.streamlit.app){.btn .btn-primary} [View Source Code](https://github.com/simphimabaso-svg/ChaosCram){.btn .btn-outline-secondary}
+
+### Overview
+**ChaosCram** is an interactive productivity tool built to eliminate exam revision decision fatigue by using weighted probability randomization to select what to study next.
+
+### Key Features
+* **Weighted Priority Randomizer:** Assigns sampling weights (`High: 3`, `Medium: 2`, `Low: 1`) via Python's `random.choices()` so high-priority exam topics appear more frequently without completely neglecting lower-priority material.
+* **Dual Architecture (Web & Desktop):** Built as a browser-ready **Streamlit** web application with session-state queue management, as well as a standalone **Tkinter** desktop executable (`.exe`) backed by local JSON persistence.
+* **Interactive Study Queue:** Lets users add custom modules, inspect their active topic table with **Pandas**, and reset study sprints in one click.
