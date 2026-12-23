@@ -19,8 +19,8 @@ library(car)
 library(MASS)
 library(lmtest)
 
-data(mtcars)
-fit_raw <- lm(mpg ~ wt + hp + disp, data = mtcars)
+df_cars <- mtcars
+fit_raw <- lm(mpg ~ wt + hp + disp, data = df_cars)
 summary(fit_raw)
 
 vif(fit_raw)
@@ -28,18 +28,19 @@ vif(fit_raw)
 
 ### 2. Heteroscedasticity & Box-Cox Transformation
 ```{r}
-fit_reduced <- lm(mpg ~ wt + hp, data = mtcars)
+fit_reduced <- lm(mpg ~ wt + hp, data = df_cars)
 
 bptest(fit_reduced)
 shapiro.test(rstandard(fit_reduced))
 
-# Optimal Box-Cox lambda
-bc <- boxcox(fit_reduced, plotit = FALSE)
-best_lambda <- bc\(x[which.max(bc\)y)]
+# Optimal Box-Cox lambda (using double brackets instead of dollar signs)
+bc <- MASS::boxcox(mpg ~ wt + hp, data = df_cars, plotit = FALSE)
+best_lambda <- bc[["x"]][which.max(bc[["y"]])]
 cat("Optimal Box-Cox Lambda:", round(best_lambda, 3), "\n")
 
 # Refit transformed model
-mtcars\(mpg_bc <- (mtcars\)mpg^best_lambda - 1) / best_lambda
-fit_bc <- lm(mpg_bc ~ wt + hp, data = mtcars)
+df_cars[["mpg_bc"]] <- (df_cars[["mpg"]]^best_lambda - 1) / best_lambda
+fit_bc <- lm(mpg_bc ~ wt + hp, data = df_cars)
 bptest(fit_bc)
+
 ```
