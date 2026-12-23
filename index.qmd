@@ -51,7 +51,7 @@ Statistical power planning, comparing Randomized Complete Block Designs (RCBD) a
 :::
 
 :::
-## Interactive Applications
+### Interactive Applications
 
 ::: {.grid}
 
