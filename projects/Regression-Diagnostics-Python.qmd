@@ -48,3 +48,8 @@ fit_bc = smf.ols("mpg_bc ~ wt + hp", data=mtcars).fit()
 _, bp_pval_bc, _, _ = het_breuschpagan(fit_bc.resid, fit_bc.model.exog)
 print(f"Transformed Model -> Breusch-Pagan p = {bp_pval_bc:.4f}")
 ```
+### Key Findings & Practical Interpretation
+
+* **Multicollinearity Diagnosis (`VIF`):** Including engine displacement (`disp`) alongside weight (`wt`) and horsepower (`hp`) inflates Variance Inflation Factors—indicating strong linear redundancy among engine size metrics. Removing `disp` stabilizes coefficient standard errors without sacrificing explanatory power.
+* **Heteroscedasticity & Residual Normality:** Diagnostic tests on the untransformed linear model (`mpg ~ wt + hp`) show mild non-constant variance across fitted values, meaning raw OLS standard errors can misstate true uncertainty.
+* **Impact of Box-Cox Transformation:** Applying the maximum-likelihood Box-Cox power transformation ($\lambda \approx 0$, close to a log transformation) linearizes the fuel-efficiency relationship and stabilizes residual variance, improving compliance with classical regression assumptions.

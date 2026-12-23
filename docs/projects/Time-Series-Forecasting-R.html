@@ -110,6 +110,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -217,6 +246,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#stationarity-seasonal-differencing" id="toc-stationarity-seasonal-differencing" class="nav-link" data-scroll-target="#stationarity-seasonal-differencing">2. Stationarity &amp; Seasonal Differencing</a></li>
   <li><a href="#multiplicative-decomposition-holt-winters-smoothing" id="toc-multiplicative-decomposition-holt-winters-smoothing" class="nav-link" data-scroll-target="#multiplicative-decomposition-holt-winters-smoothing">3. Multiplicative Decomposition &amp; Holt-Winters Smoothing</a></li>
   <li><a href="#sarima-modeling-out-of-sample-forecast-evaluation" id="toc-sarima-modeling-out-of-sample-forecast-evaluation" class="nav-link" data-scroll-target="#sarima-modeling-out-of-sample-forecast-evaluation">4. SARIMA Modeling &amp; Out-of-Sample Forecast Evaluation</a></li>
+  <li><a href="#key-findings-forecast-interpretation" id="toc-key-findings-forecast-interpretation" class="nav-link" data-scroll-target="#key-findings-forecast-interpretation">Key Findings &amp; Forecast Interpretation</a></li>
   </ul>
 </nav>
     </div>
@@ -408,6 +438,14 @@ Training set -0.04935753        NA
 Test set     -0.02559200 0.1083368</code></pre>
 </div>
 </div>
+</section>
+<section id="key-findings-forecast-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings-forecast-interpretation">Key Findings &amp; Forecast Interpretation</h3>
+<ul>
+<li><strong>Trend &amp; Multiplicative Seasonality:</strong> Quarterly UK gas consumption (<code>UKgas</code>) exhibits a clear long-term upward trend paired with seasonal winter peaks whose amplitude widens as overall consumption grows—confirming that a <strong>multiplicative</strong> structure fits better than an additive one.</li>
+<li><strong>Stationarity via Combined Differencing:</strong> The raw series fails stationarity checks due to both trend and quarterly cycles, and a simple linear trend leaves strong positive autocorrelation (confirmed by the Durbin-Watson test). Applying both a seasonal difference (<span class="math inline">\(\text{lag} = 4\)</span>) and an ordinary first difference (<span class="math inline">\(d = 1\)</span>) produces a stationary series suitable for SARIMA modeling.</li>
+<li><strong>Out-of-Sample Forecast Accuracy:</strong> Evaluating both models on an 8-quarter holdout test set shows that multiplicative Holt-Winters and seasonal ARIMA accurately capture recurring winter demand spikes while keeping out-of-sample <code>MAPE</code> low, with Ljung-Box diagnostics confirming that SARIMA residuals behave like white noise.</li>
+</ul>
 
 
 </section>

@@ -44,3 +44,10 @@ fit_bc <- lm(mpg_bc ~ wt + hp, data = df_cars)
 bptest(fit_bc)
 
 ```
+
+### Key Findings & Practical Interpretation
+
+* **Multicollinearity Diagnosis (`VIF`):** Including engine displacement (`disp`) alongside weight (`wt`) and horsepower (`hp`) inflates Variance Inflation Factors—indicating strong linear redundancy among engine size metrics. Removing `disp` stabilizes coefficient standard errors without sacrificing explanatory power.
+* **Heteroscedasticity & Residual Normality:** Diagnostic tests on the untransformed linear model (`mpg ~ wt + hp`) show mild non-constant variance across fitted values, meaning raw OLS standard errors can misstate true uncertainty.
+* **Impact of Box-Cox Transformation:** Applying the maximum-likelihood Box-Cox power transformation ($\lambda \approx 0$, close to a log transformation) linearizes the fuel-efficiency relationship and stabilizes residual variance, improving compliance with classical regression assumptions.
+

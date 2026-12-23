@@ -110,6 +110,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -215,6 +244,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#multicollinearity-diagnostics-vif" id="toc-multicollinearity-diagnostics-vif" class="nav-link" data-scroll-target="#multicollinearity-diagnostics-vif">1. Multicollinearity Diagnostics (VIF)</a></li>
   <li><a href="#heteroscedasticity-box-cox-transformation" id="toc-heteroscedasticity-box-cox-transformation" class="nav-link" data-scroll-target="#heteroscedasticity-box-cox-transformation">2. Heteroscedasticity &amp; Box-Cox Transformation</a></li>
+  <li><a href="#key-findings-practical-interpretation" id="toc-key-findings-practical-interpretation" class="nav-link" data-scroll-target="#key-findings-practical-interpretation">Key Findings &amp; Practical Interpretation</a></li>
   </ul>
 </nav>
     </div>
@@ -247,7 +277,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="multicollinearity-diagnostics-vif" class="level3">
 <h3 class="anchored" data-anchor-id="multicollinearity-diagnostics-vif">1. Multicollinearity Diagnostics (VIF)</h3>
-<div id="732b77dd" class="cell" data-execution_count="1">
+<div id="55953379" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
@@ -282,7 +312,7 @@ disp          -0.0009      0.010     -0.091      0.929      -0.022       0.020
 </section>
 <section id="heteroscedasticity-box-cox-transformation" class="level3">
 <h3 class="anchored" data-anchor-id="heteroscedasticity-box-cox-transformation">2. Heteroscedasticity &amp; Box-Cox Transformation</h3>
-<div id="3d8b246a" class="cell" data-execution_count="2">
+<div id="0fefc6fa" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.diagnostic <span class="im">import</span> het_breuschpagan</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -304,6 +334,14 @@ Optimal Box-Cox Lambda: 0.030
 Transformed Model -&gt; Breusch-Pagan p = 0.1926</code></pre>
 </div>
 </div>
+</section>
+<section id="key-findings-practical-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings-practical-interpretation">Key Findings &amp; Practical Interpretation</h3>
+<ul>
+<li><strong>Multicollinearity Diagnosis (<code>VIF</code>):</strong> Including engine displacement (<code>disp</code>) alongside weight (<code>wt</code>) and horsepower (<code>hp</code>) inflates Variance Inflation Factors—indicating strong linear redundancy among engine size metrics. Removing <code>disp</code> stabilizes coefficient standard errors without sacrificing explanatory power.</li>
+<li><strong>Heteroscedasticity &amp; Residual Normality:</strong> Diagnostic tests on the untransformed linear model (<code>mpg ~ wt + hp</code>) show mild non-constant variance across fitted values, meaning raw OLS standard errors can misstate true uncertainty.</li>
+<li><strong>Impact of Box-Cox Transformation:</strong> Applying the maximum-likelihood Box-Cox power transformation (<span class="math inline">\(\lambda \approx 0\)</span>, close to a log transformation) linearizes the fuel-efficiency relationship and stabilizes residual variance, improving compliance with classical regression assumptions.</li>
+</ul>
 
 
 </section>

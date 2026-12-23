@@ -101,3 +101,8 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 ```
+### Key Findings & Forecast Interpretation
+
+* **Trend & Multiplicative Seasonality:** Quarterly UK gas consumption (`UKgas`) exhibits a clear long-term upward trend paired with seasonal winter peaks whose amplitude widens as overall consumption grows—confirming that a **multiplicative** structure fits better than an additive one.
+* **Stationarity via Combined Differencing:** The raw series fails stationarity checks due to both trend and quarterly cycles, and a simple linear trend leaves strong positive autocorrelation (confirmed by the Durbin-Watson test). Applying both a seasonal difference ($\text{lag} = 4$) and an ordinary first difference ($d = 1$) produces a stationary series suitable for SARIMA modeling.
+* **Out-of-Sample Forecast Accuracy:** Evaluating both models on an 8-quarter holdout test set shows that multiplicative Holt-Winters and seasonal ARIMA accurately capture recurring winter demand spikes while keeping out-of-sample `MAPE` low, with Ljung-Box diagnostics confirming that SARIMA residuals behave like white noise.

@@ -55,3 +55,8 @@ library(TukeyC)
 tukey_out <- TukeyC(fit_rcbd, which = "treatment")
 summary(tukey_out)
 ```
+### Key Findings & Experimental Takeaways
+
+* **Sample Size & Statistical Power:** Power analysis (`pwr` / `FTestAnovaPower`) demonstrates how required group replicates scale with target effect size—ensuring an experiment is adequately powered ($1 - \beta = 0.80$) before data collection begins rather than risking inconclusive results.
+* **Precision Gain from Blocking (Relative Efficiency):** Grouping experimental units into homogeneous blocks via a Randomized Complete Block Design (RCBD) isolates substantial block-to-block variance out of the residual error term ($MSE$). With a Relative Efficiency ($RE > 1$), a Completely Randomized Design (CRD) would require several times more replicates per treatment to match the same estimation precision.
+* **Post Hoc Treatment Separation:** Controlling the familywise error rate ($\alpha = 0.05$) with Tukey's HSD separates true treatment tiers cleanly without inflating false-positive risk across multiple pairwise comparisons.

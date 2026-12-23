@@ -110,6 +110,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -216,6 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#statistical-power-planning" id="toc-statistical-power-planning" class="nav-link" data-scroll-target="#statistical-power-planning">1. Statistical Power Planning</a></li>
   <li><a href="#rcbd-vs.-crd-blocking-relative-efficiency" id="toc-rcbd-vs.-crd-blocking-relative-efficiency" class="nav-link" data-scroll-target="#rcbd-vs.-crd-blocking-relative-efficiency">2. RCBD vs.&nbsp;CRD: Blocking &amp; Relative Efficiency</a></li>
   <li><a href="#post-hoc-multiple-comparisons-tukeys-hsd" id="toc-post-hoc-multiple-comparisons-tukeys-hsd" class="nav-link" data-scroll-target="#post-hoc-multiple-comparisons-tukeys-hsd">3. Post Hoc Multiple Comparisons (Tukey’s HSD)</a></li>
+  <li><a href="#key-findings-experimental-takeaways" id="toc-key-findings-experimental-takeaways" class="nav-link" data-scroll-target="#key-findings-experimental-takeaways">Key Findings &amp; Experimental Takeaways</a></li>
   </ul>
 </nav>
     </div>
@@ -248,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="statistical-power-planning" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-power-planning">1. Statistical Power Planning</h3>
-<div id="f092a844" class="cell" data-execution_count="1">
+<div id="70ae7045" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.power <span class="im">import</span> FTestAnovaPower</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>power_analysis <span class="op">=</span> FTestAnovaPower()</span>
@@ -263,7 +293,7 @@ Required replicates per group: 39.15</code></pre>
 </section>
 <section id="rcbd-vs.-crd-blocking-relative-efficiency" class="level3">
 <h3 class="anchored" data-anchor-id="rcbd-vs.-crd-blocking-relative-efficiency">2. RCBD vs.&nbsp;CRD: Blocking &amp; Relative Efficiency</h3>
-<div id="b777d45f" class="cell" data-execution_count="2">
+<div id="37cb8a6e" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
@@ -300,7 +330,7 @@ Relative Efficiency (RCBD vs CRD): 17.08</code></pre>
 </section>
 <section id="post-hoc-multiple-comparisons-tukeys-hsd" class="level3">
 <h3 class="anchored" data-anchor-id="post-hoc-multiple-comparisons-tukeys-hsd">3. Post Hoc Multiple Comparisons (Tukey’s HSD)</h3>
-<div id="9f197746" class="cell" data-execution_count="3">
+<div id="9c64b93a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.multicomp <span class="im">import</span> pairwise_tukeyhsd</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df_rcbd[<span class="st">"block_adj"</span>] <span class="op">=</span> (</span>
@@ -324,6 +354,14 @@ group1 group2 meandiff p-adj   lower  upper  reject
 ---------------------------------------------------</code></pre>
 </div>
 </div>
+</section>
+<section id="key-findings-experimental-takeaways" class="level3">
+<h3 class="anchored" data-anchor-id="key-findings-experimental-takeaways">Key Findings &amp; Experimental Takeaways</h3>
+<ul>
+<li><strong>Sample Size &amp; Statistical Power:</strong> Power analysis (<code>pwr</code> / <code>FTestAnovaPower</code>) demonstrates how required group replicates scale with target effect size—ensuring an experiment is adequately powered (<span class="math inline">\(1 - \beta = 0.80\)</span>) before data collection begins rather than risking inconclusive results.</li>
+<li><strong>Precision Gain from Blocking (Relative Efficiency):</strong> Grouping experimental units into homogeneous blocks via a Randomized Complete Block Design (RCBD) isolates substantial block-to-block variance out of the residual error term (<span class="math inline">\(MSE\)</span>). With a Relative Efficiency (<span class="math inline">\(RE &gt; 1\)</span>), a Completely Randomized Design (CRD) would require several times more replicates per treatment to match the same estimation precision.</li>
+<li><strong>Post Hoc Treatment Separation:</strong> Controlling the familywise error rate (<span class="math inline">\(\alpha = 0.05\)</span>) with Tukey’s HSD separates true treatment tiers cleanly without inflating false-positive risk across multiple pairwise comparisons.</li>
+</ul>
 
 
 </section>
