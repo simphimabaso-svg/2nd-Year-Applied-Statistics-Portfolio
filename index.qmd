@@ -33,8 +33,8 @@ Diagnosing predictor multicollinearity (`VIF`), testing heteroscedasticity (Breu
 ### Seasonal Time Series Forecasting
 Modeling quarterly UK gas consumption (`UKgas`) using multiplicative decomposition, ADF stationarity tests, seasonal differencing, Holt-Winters smoothing, and SARIMA holdout forecasting.
 
-* [R Implementation](projects/Time-Series-R.qmd)
-* [Python Implementation](projects/Time-Series-Python.qmd)
+* [R Implementation](projects/Time-Series-Forecasting-R.qmd)
+* [Python Implementation](projects/Time-Series-Forecasting-Python.qmd)
 :::
 
 ::: {.g-col-12 .g-col-md-4}

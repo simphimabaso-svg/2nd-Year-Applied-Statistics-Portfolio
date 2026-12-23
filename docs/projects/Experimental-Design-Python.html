@@ -139,20 +139,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-statistical-case-studies">    
         <li>
-    <a class="dropdown-item" href="../regression-python.qmd">
- <span class="dropdown-text">Multiple Regression (Python)</span></a>
+    <a class="dropdown-item" href="../projects/Regression-Diagnostics-R.html">
+ <span class="dropdown-text">Regression Diagnostics (R)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../regression-r.qmd">
- <span class="dropdown-text">Multiple Regression (R)</span></a>
+    <a class="dropdown-item" href="../projects/Regression-Diagnostics-Python.html">
+ <span class="dropdown-text">Regression Diagnostics (Python)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../timeseries-python.qmd">
+    <a class="dropdown-item" href="../projects/Time-Series-Forecasting-R.html">
+ <span class="dropdown-text">Time Series Forecasting (R)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/Time-Series-Forecasting-Python.html">
  <span class="dropdown-text">Time Series Forecasting (Python)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../timeseries-r.qmd">
- <span class="dropdown-text">Time Series Forecasting (R)</span></a>
+    <a class="dropdown-item" href="../projects/Experimental-Design-R.html">
+ <span class="dropdown-text">Experimental Design &amp; ANOVA (R)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/Experimental-Design-Python.html">
+ <span class="dropdown-text">Experimental Design &amp; ANOVA (Python)</span></a>
   </li>  
     </ul>
   </li>
@@ -240,7 +248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="statistical-power-planning" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-power-planning">1. Statistical Power Planning</h3>
-<div id="98a9ffc9" class="cell" data-execution_count="1">
+<div id="7bb7f2ae" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.power <span class="im">import</span> FTestAnovaPower</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>power_analysis <span class="op">=</span> FTestAnovaPower()</span>
@@ -255,7 +263,7 @@ Required replicates per group: 39.15</code></pre>
 </section>
 <section id="rcbd-vs.-crd-blocking-relative-efficiency" class="level3">
 <h3 class="anchored" data-anchor-id="rcbd-vs.-crd-blocking-relative-efficiency">2. RCBD vs.&nbsp;CRD: Blocking &amp; Relative Efficiency</h3>
-<div id="1be5a248" class="cell" data-execution_count="2">
+<div id="007b9f99" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
@@ -292,7 +300,7 @@ Relative Efficiency (RCBD vs CRD): 17.08</code></pre>
 </section>
 <section id="post-hoc-multiple-comparisons-tukeys-hsd" class="level3">
 <h3 class="anchored" data-anchor-id="post-hoc-multiple-comparisons-tukeys-hsd">3. Post Hoc Multiple Comparisons (Tukey’s HSD)</h3>
-<div id="faeb9621" class="cell" data-execution_count="3">
+<div id="0564fdaf" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.multicomp <span class="im">import</span> pairwise_tukeyhsd</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df_rcbd[<span class="st">"block_adj"</span>] <span class="op">=</span> (</span>
