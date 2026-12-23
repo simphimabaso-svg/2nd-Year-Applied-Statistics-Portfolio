@@ -1,0 +1,53 @@
+---
+title: "Experimental Design, Relative Efficiency & Post Hoc Clustering (R)"
+format:
+  html:
+    toc: true
+    code-fold: false
+---
+
+**Tech Stack:** R (`pwr`, `TukeyC`, `ScottKnott`)
+
+### Overview
+This analysis demonstrates statistical power planning, quantifies the Relative Efficiency (RE) of a Randomized Complete Block Design (RCBD) over a Completely Randomized Design (CRD), and compares pairwise multiple-comparison groupings.
+
+### 1. Statistical Power Planning
+```{r}
+#| message: false
+#| warning: false
+library(pwr)
+
+pwr.anova.test(k = 5, f = 0.25, sig.level = 0.05, power = 0.80)
+```
+
+### 2. RCBD vs. CRD: Blocking & Relative Efficiency
+```{r}
+set.seed(303)
+k <- 4
+b <- 6
+trt_eff <- c(-2, 0, 1, 4)
+blk_eff <- rnorm(b, mean = 0, sd = 5)
+
+rcbd <- expand.grid(block = factor(1:b), treatment = factor(paste0("T", 1:k)))
+rcbd\(response <- 20 + trt_eff[as.numeric(rcbd\)treatment)] +
+                 blk_eff[as.numeric(rcbd\$block)] + rnorm(nrow(rcbd), sd = 1.5)
+
+fit_rcbd <- aov(response ~ treatment + block, data = rcbd)
+anova_tab <- summary(fit_rcbd)[[1]]
+anova_tab
+
+MSB <- anova_tab["block", "Mean Sq"]
+MSE_rcbd <- anova_tab["Residuals", "Mean Sq"]
+RE <- ((b - 1) * MSB + b * (k - 1) * MSE_rcbd) / ((b * k - 1) * MSE_rcbd)
+cat("Relative Efficiency (RCBD vs CRD):", round(RE, 2), "\n")
+```
+
+### 3. Post Hoc Multiple Comparisons (Tukey's HSD)
+```{r}
+#| message: false
+#| warning: false
+library(TukeyC)
+
+tukey_out <- TukeyC(fit_rcbd, which = "treatment")
+summary(tukey_out)
+```

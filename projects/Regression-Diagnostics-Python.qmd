@@ -1,0 +1,50 @@
+---
+title: "Multiple Regression Diagnostics & Box-Cox Transformation (Python)"
+format:
+  html:
+    toc: true
+    code-fold: false
+---
+
+**Tech Stack:** Python (`statsmodels`, `scipy`, `pandas`)
+
+### Overview
+Using the `mtcars` dataset, this study diagnoses predictor multicollinearity via Variance Inflation Factors (VIF), tests residual homoscedasticity and normality, and applies a Box-Cox power transformation to stabilize residual spread.
+
+### 1. Multicollinearity Diagnostics (VIF)
+```{python}
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+mtcars = sm.datasets.get_rdataset("mtcars").data
+fit_raw = smf.ols("mpg ~ wt + hp + disp", data=mtcars).fit()
+print(fit_raw.summary().tables[1])
+
+X = sm.add_constant(mtcars[["wt", "hp", "disp"]])
+vif_df = pd.DataFrame({
+    "Variable": X.columns,
+    "VIF": [variance_inflation_factor(X.values, i) for i in range(X.shape[1])]
+})
+print(vif_df)
+```
+
+### 2. Heteroscedasticity & Box-Cox Transformation
+```{python}
+from scipy import stats
+from statsmodels.stats.diagnostic import het_breuschpagan
+
+fit_red = smf.ols("mpg ~ wt + hp", data=mtcars).fit()
+
+bp_stat, bp_pval, _, _ = het_breuschpagan(fit_red.resid, fit_red.model.exog)
+sw_stat, sw_pval = stats.shapiro(fit_red.resid)
+print(f"Raw Model -> Breusch-Pagan p = {bp_pval:.4f} | Shapiro-Wilk p = {sw_pval:.4f}")
+
+mtcars["mpg_bc"], best_lambda = stats.boxcox(mtcars["mpg"])
+print(f"Optimal Box-Cox Lambda: {best_lambda:.3f}")
+
+fit_bc = smf.ols("mpg_bc ~ wt + hp", data=mtcars).fit()
+_, bp_pval_bc, _, _ = het_breuschpagan(fit_bc.resid, fit_bc.model.exog)
+print(f"Transformed Model -> Breusch-Pagan p = {bp_pval_bc:.4f}")
+```

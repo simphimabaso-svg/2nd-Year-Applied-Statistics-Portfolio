@@ -1,30 +1,53 @@
 ---
-title: "Applied Statistics & Data Analytics Portfolio"
-subtitle: "Regression Modeling • Variance Diagnostics • Time Series Forecasting"
+title: "Applied Statistics & Data Analytics and Computer Science Portfolio"
+subtitle: "Regression Diagnostics • Experimental Design • Time Series Forecasting"
 ---
 
-I am an Applied Statistics student focused on turning complex data into defensible business and research decisions. Below are selected case studies demonstrating linear modeling, variance decomposition, and seasonal forecasting in R and Python.
+---
+
+## About Me
+
+I am a second-year **Applied Statistics and Computer Science** student building end-to-end statistical models, interactive data applications, and reproducible analytical workflows in **R** and **Python**.
+
+My work bridges statistical theory—such as regression diagnostics, seasonal time series forecasting, and experimental design—with software engineering practices to turn raw datasets into clean, interactive decision tools.
+
+### Core Technical Skills
+* **Statistical Modeling:** Multiple Regression, Variance Diagnostics, Box-Cox Transformations, Time Series Forecasting (ARIMA/Holt-Winters), Experimental Design (CRD/RCBD, ANOVA, Post Hoc Testing)
+* **Programming & Data Stack:** Python (`Pandas`, `NumPy`, `SciPy`, `Statsmodels`, `Plotly`, `Streamlit`, `Tkinter`), R (`forecast`, `car`, `MASS`, `lmtest`, `pwr`, `TukeyC`), Quarto, Git & GitHub
 
 ---
 
-## Featured Case Studies
+## Statistical Case Studies
 
 ::: {.grid}
 
-::: {.g-col-12 .g-col-md-6}
-### Multiple Regression & Variance Diagnostics
-**Tools:** R / Python, OLS, ANOVA, VIF, Breusch-Pagan  
-Modeled continuous outcomes while evaluating explained vs. residual variance, multicollinearity, and error homoscedasticity.  
+::: {.g-col-12 .g-col-md-4}
+### Multiple Regression Diagnostics
+Diagnosing predictor multicollinearity (`VIF`), testing heteroscedasticity (Breusch-Pagan) and residual normality (Shapiro-Wilk), and applying Box-Cox power transformations on `mtcars`.
 
-[Python Version →](projects/Regression%20-%20Python.qmd) | [R Version →](projects/Regression%20-%20R.qmd)
+* [R Implementation](projects/Regression-Diagnostics-R.qmd)
+* [Python Implementation](projects/Regression-Diagnostics-Python.qmd)
 :::
 
-::: {.g-col-12 .g-col-md-6}
-### Time Series Decomposition & SARIMA Forecasting
-**Tools:** R / Python, ADF Test, SARIMA, Prediction Intervals  
-Decomposed seasonal variance, verified stationarity, and generated multi-step forecasts with 95% uncertainty bounds.  
+::: {.g-col-12 .g-col-md-4}
+### Seasonal Time Series Forecasting
+Modeling quarterly UK gas consumption (`UKgas`) using multiplicative decomposition, ADF stationarity tests, seasonal differencing, Holt-Winters smoothing, and SARIMA holdout forecasting.
 
-[Python Version →](projects/Time%20Series%20-%20Python.qmd) | [R Version →](projects/Time%20Series%20-%20R.qmd)
+* [R Implementation](projects/Time-Series-R.qmd)
+* [Python Implementation](projects/Time-Series-Python.qmd)
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Experimental Design & ANOVA
+Statistical power planning, comparing Randomized Complete Block Designs (RCBD) against CRDs via Relative Efficiency, and running Tukey's HSD post hoc comparisons.
+
+* [R Implementation](projects/Experimental-Design-R.qmd)
+* [Python Implementation](projects/Experimental-Design-Python.qmd)
+
+:::
+
+---
+
 :::
 
 :::

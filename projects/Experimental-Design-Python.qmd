@@ -1,0 +1,64 @@
+---
+title: "Experimental Design, Relative Efficiency & Post Hoc Testing (Python)"
+format:
+  html:
+    toc: true
+    code-fold: false
+---
+
+**Tech Stack:** Python (`statsmodels`, `scipy`, `numpy`, `pandas`)
+
+### Overview
+This analysis demonstrates statistical power planning, quantifies the Relative Efficiency (RE) of a Randomized Complete Block Design (RCBD) over a Completely Randomized Design (CRD), and runs Tukey's HSD pairwise comparisons.
+
+### 1. Statistical Power Planning
+```{python}
+from statsmodels.stats.power import FTestAnovaPower
+
+power_analysis = FTestAnovaPower()
+n_total = power_analysis.solve_power(effect_size=0.25, k_groups=5, alpha=0.05, power=0.80)
+print(f"Required total sample size: {n_total:.2f}")
+print(f"Required replicates per group: {n_total / 5:.2f}")
+```
+
+### 2. RCBD vs. CRD: Blocking & Relative Efficiency
+```{python}
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+np.random.seed(303)
+k, b = 4, 6
+trt_eff = np.array([-2, 0, 1, 4])
+blk_eff = np.random.normal(0, 5, size=b)
+
+rows = []
+for j in range(b):
+    for i in range(k):
+        y = 20 + trt_eff[i] + blk_eff[j] + np.random.normal(0, 1.5)
+        rows.append({"block": f"B{j+1}", "treatment": f"T{i+1}", "response": y})
+
+df_rcbd = pd.DataFrame(rows)
+model_rcbd = smf.ols("response ~ C(treatment) + C(block)", data=df_rcbd).fit()
+anova_table = sm.stats.anova_lm(model_rcbd, typ=2)
+print(anova_table)
+
+MSB = anova_table.loc["C(block)", "sum_sq"] / anova_table.loc["C(block)", "df"]
+MSE = anova_table.loc["Residual", "sum_sq"] / anova_table.loc["Residual", "df"]
+RE = ((b - 1) * MSB + b * (k - 1) * MSE) / ((b * k - 1) * MSE)
+print(f"Relative Efficiency (RCBD vs CRD): {RE:.2f}")
+```
+
+### 3. Post Hoc Multiple Comparisons (Tukey's HSD)
+```{python}
+from statsmodels.stats.multicomp import pairwise_tukeyhsd
+
+df_rcbd["block_adj"] = (
+    df_rcbd["response"]
+    - df_rcbd.groupby("block")["response"].transform("mean")
+    + df_rcbd["response"].mean()
+)
+tukey = pairwise_tukeyhsd(endog=df_rcbd["block_adj"], groups=df_rcbd["treatment"], alpha=0.05)
+print(tukey)
+```
