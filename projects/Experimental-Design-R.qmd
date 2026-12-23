@@ -18,6 +18,7 @@ This analysis demonstrates statistical power planning, quantifies the Relative E
 library(pwr)
 
 pwr.anova.test(k = 5, f = 0.25, sig.level = 0.05, power = 0.80)
+
 ```
 
 ### 2. RCBD vs. CRD: Blocking & Relative Efficiency
