@@ -1,24 +1,18 @@
 ---
-title: "Multiple Regression Diagnostics & Box-Cox Transformations (R & Python)"
+title: "Multiple Regression Diagnostics & Box-Cox Transformation (R)"
 format:
   html:
     toc: true
     code-fold: false
 ---
 
-**Tech Stack:** R (`car`, `MASS`, `lmtest`) & Python (`statsmodels`, `scipy`, `pandas`, `matplotlib`)
+**Tech Stack:** R (`car`, `MASS`, `lmtest`)
 
 ### Overview
-Standard Ordinary Least Squares (OLS) inference relies on homoscedasticity, normal errors, and low predictor collinearity. Using the `mtcars` dataset, this study diagnoses multicollinearity via Variance Inflation Factors (VIF), tests for non-constant variance, and applies a Box-Cox power transformation to stabilize residual spread.
-
----
+Using the `mtcars` dataset, this study diagnoses predictor multicollinearity via Variance Inflation Factors (VIF), tests residual homoscedasticity and normality, and applies a Box-Cox power transformation to stabilize residual spread.
 
 ### 1. Multicollinearity Diagnostics (VIF)
-
-::: {.panel-tabset}
-
 ```{r}
-
 #| message: false
 #| warning: false
 library(car)
@@ -29,21 +23,13 @@ data(mtcars)
 fit_raw <- lm(mpg ~ wt + hp + disp, data = mtcars)
 summary(fit_raw)
 
-# Variance Inflation Factors
 vif(fit_raw)
-
-**Key Finding:** Displacement (`disp`) exhibits high collinearity with weight (`wt`) and horsepower (`hp`), inflating standard errors without biasing OLS point estimates. Dropping `disp` yields a more parsimonious model (`mpg ~ wt + hp`).
-
-
+```
 
 ### 2. Heteroscedasticity & Box-Cox Transformation
-
-::: {.panel-tabset}
-
 ```{r}
 fit_reduced <- lm(mpg ~ wt + hp, data = mtcars)
 
-# Breusch-Pagan test & Shapiro-Wilk normality check
 bptest(fit_reduced)
 shapiro.test(rstandard(fit_reduced))
 
@@ -52,7 +38,7 @@ bc <- boxcox(fit_reduced, plotit = FALSE)
 best_lambda <- bc\(x[which.max(bc\)y)]
 cat("Optimal Box-Cox Lambda:", round(best_lambda, 3), "\n")
 
-# Fit transformed model and compare diagnostics
+# Refit transformed model
 mtcars\(mpg_bc <- (mtcars\)mpg^best_lambda - 1) / best_lambda
 fit_bc <- lm(mpg_bc ~ wt + hp, data = mtcars)
 bptest(fit_bc)
